@@ -1,0 +1,70 @@
+\section{Conservation laws}
+    Noether's theorem states that \emph{every continuous symmetry of the action of a physical system with conservative forces has a corresponding conservation law}.
+
+    For a conservative system, we consider two kinds of symmetries:
+    \begin{enumerate}
+        \item The \textit{homogeneity of space}, which implies that the physical laws and properties are the same at every point. This symmetry leads us to the \textit{conservation of linear momentum}.
+
+        \item The \textit{homogeneity of time}, which implies that the laws of physics are the same at all times. This symmetry leads us to the \textit{conservation of energy}.
+    \end{enumerate}
+
+    \subsection{Conservation of linear momentum}
+        \textit{Homogeneity of space} means that the mechanical properties of a closed system remain unchanged by any parallel displacement of the entire system in space.
+
+        Therefore, if the system is displaced by an infinitessimal amount, i.e. $x_i\to x_i+\delta x_i$, then the Lagrangian remains unchanged, i.e. $\delta\lagrangian=0$.
+
+        Because only the coordinates undergo an infinitessimal change, we have $\pdv{\lagrangian}{\dot{x}_i}=0$. Also because the displacement is virtual, we have $\delta t=0$.
+
+        Hence, we have
+        \begin{align*}
+            \delta\lagrangian&=\sum_{i=1}^{3N}{\pdv{\lagrangian}{x_i}\delta x_i}+\sum_{i=1}^{3N}{\underbrace{\pdv{\lagrangian}{\dot{x}_i}}_{=0}\delta\dot{x}_i}+\pdv{\lagrangian}{t}\underbrace{\delta t}_{=0} \\
+            \implies\delta\lagrangian&=\sum_{i=1}^{3N}{\pdv{\lagrangian}{x_i}\delta x_i}=0\qq{[due to homogeneity of space]}
+        \end{align*}
+
+        Now, because $\delta x_i$ is arbitrary, we have from the above,
+        \begin{align*}
+            \pdv{\lagrangian}{x_i}=0
+        \end{align*}
+
+        From Lagrange's equations, we now have
+        \begin{align*}
+            \dv{t}\pdv{\lagrangian}{\dot{x}_i}-\underbrace{\pdv{\lagrangian}{x_i}}_{=0}&=0 \\
+            \implies\dv{t}\underbrace{\pdv{\lagrangian}{\dot{x}_i}}_{=p_i}&=0 \\
+            \implies\dv{p_i}{t}&=0 \\
+            \implies p_i&=\text{constant}
+        \end{align*}
+
+        Because the $p_i$'s are all additive, the total linear momentum $\vb{p}$ of a closed system is conserved (i.e. constant with time) due to the homogeneity of space.
+
+    \subsection{Conservation of energy}
+        \setcounter{equation}{0}
+        Homogeneity of time means that the physical laws governing a closed system remains the same at all times.
+        
+        Therefore, the Lagrangian of the system does not explicitly depend on time, i.e. $\pdv{\lagrangian}{t}=0$.
+        
+        Because, in general, we have that $\lagrangian=\lagrangian(q_i,\dot{q}_i,t)$ for $i=1,2,\dots,n$, we can write
+        \begin{align}
+            \dd{\lagrangian}&=\sum_{i=1}^{n}{\pdv{\lagrangian}{q_i}\dd{q_i}}+\sum_{i=1}^{n}{\pdv{\lagrangian}{\dot{q}_i}\dd{\dot{q}_i}}+\pdv{\lagrangian}{t}\dd{t} \nonumber\\
+            \implies\dv{\lagrangian}{t}&=\sum_{i=1}^{n}{\pdv{\lagrangian}{q_i}\dv{q_i}{t}}+\sum_{i=1}^{n}{\pdv{\lagrangian}{\dot{q}_i}\dv{\dot{q}_i}{t}}+\underbrace{\pdv{\lagrangian}{t}}_{=0} \nonumber\\
+            \implies\dv{\lagrangian}{t}&=\sum_{i=1}^{n}{\pdv{\lagrangian}{q_i}\dv{q_i}{t}}+\sum_{i=1}^{n}{\pdv{\lagrangian}{\dot{q}_i}\dv{\dot{q}_i}{t}} \label{eqn:cons-energy:d-lag}
+        \end{align}
+
+        From Lagrange's equations, we have
+        \begin{align}
+            \dv{t}\pdv{\lagrangian}{\dot{q}_i}-\pdv{\lagrangian}{q_i}&=0 \nonumber\\
+            \implies\pdv{\lagrangian}{q_i}&=\dv{t}\pdv{\lagrangian}{\dot{q}_i} \label{eqn:cons-energy:douL-douqi}
+        \end{align}
+
+        Inserting equation (\ref{eqn:cons-energy:douL-douqi}) into equation (\ref{eqn:cons-energy:d-lag}), we obtain
+        \begin{align*}
+            \dv{\lagrangian}{t}&=\sum_{i=1}^{n}{\qty[\dv{t}\qty(\pdv{\lagrangian}{\dot{q}_i})\dot{q}_i+\pdv{\lagrangian}{\dot{q}_i}\dv{t}\qty(\dot{q}_i)]} \\
+                &=\sum_{i=1}^{n}{\dv{t}\qty(\pdv{\lagrangian}{\dot{q}_i}\dot{q}_i)} \\
+                &=\sum_{i=1}^{n}{\dv{t}\qty(p_i\dot{q}_i)} \\
+            \implies\dv{\lagrangian}{t}&=\dv{t}\qty(\sum_{i=1}^{n}{p_i\dot{q}_i}) \\
+            \implies\dv{t}&\underbrace{\qty(\sum_{i=1}^{n}{p_i\dot{q}_i}-\lagrangian)}_{=\hamiltonian}=0 \\
+            \implies\dv{\hamiltonian}{t}&=0 \\
+            \implies\dv{E}{t}&=0\qq{[$\because$ $\hamiltonian=T+V=E$, total energy]} \\
+            \implies E&=\text{constant}
+        \end{align*}
+
+        Therefore, the total mechanical energy of a closed system is conserved (i.e. constant with time) due to the homogeneity of time.

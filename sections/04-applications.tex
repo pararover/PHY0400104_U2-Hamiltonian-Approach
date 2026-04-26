@@ -1,0 +1,228 @@
+\section{Physical problems and applications}
+
+    \subsection{General prescription of the Hamiltonian formalism}
+        Hamilton's formalism can be summarized as per the following procedure:
+        \begin{enumerate}[I.]
+            \item Construct the Lagrangian of the system $\lagrangian=\lagrangian(q_j,\dot{q}_j,t)$ for $j=1,2,\dots,n$.
+            \item Obtain the canonical momenta as
+            $$p_j=\pdv{\lagrangian}{\dot{q}_j}$$
+            \item Construct the Hamiltonian of the system as
+            $$\hamiltonian=\sum_{j=1}^{n}{p_j\dot{q}_j}-\lagrangian$$
+            \item Use $p_j=\pdv{\lagrangian}{\dot{q}_j}$ to express $\dot{q}_j$ as a function of $(q_j,p_j,t)$.
+            \item Eliminate $\dot{q}_j$ from $\hamiltonian$ such that $\hamiltonian=\hamiltonian(q_j,p_j,t)$ for $j=1,2,\dots,n$.
+            \item The Hamiltonian $\hamiltonian$ can be now used to obtain the following canonical equations of motion:
+            \begin{align*}
+                {\dot{q}_j=\pdv{\hamiltonian}{p_j}} \quad {\dot{p}_j=-\pdv{\hamiltonian}{q_j}} \quad {\pdv{\lagrangian}{t}=-\pdv{\hamiltonian}{t}}
+            \end{align*}
+        \end{enumerate}
+
+    % physical problems -- Hamiltonian for simple pendulum, canonical equations for a particle moving in central force field (gravitational potential).
+
+    \subsection{Solved examples}
+        \begin{enumerate}
+            \item Obtain Hamilton's equations of motion for a simple pendulum. Hence obtain the expression for its time period.\\ \setcounter{equation}{0}
+            \textbf{Solution}: We consider a simple pendulum consisting of a bob with mass $m$ which is suspended from the ceiling by a massless string of length $l$, as shown in the figure below:
+            \begin{figure}[h!]
+                \centering
+                \includegraphics[width=0.25\textwidth]{figures/fig_simple-pendulum-hamiltonian.png}
+            \end{figure}
+            
+            We choose the angle $\theta$ between the string and the vertical to be the generalized coordinate, i.e. $q_1=\theta$. Then the generalized velocity $\dot{q}_1=\dot{\theta}$ gives us the angular speed of the bob which is related to its speed as $v=l\dot{\theta}$.
+
+            Hence the kinetic energy of the pendulum is
+            \begin{align*}
+                T&=\dfrac{1}{2}mv^2=\dfrac{1}{2}ml^2\dot{\theta}^2
+            \end{align*}
+
+            Choosing the lowest position of the pendulum to be of zero potential energy, we have its potential energy at any position to be
+            \begin{align*}
+                V&=mgl(1-\cos{\theta})
+            \end{align*}
+
+            Hence, the Lagrangian of the system is
+            \begin{align*}
+                \lagrangian&=T-V=\dfrac{1}{2}ml^2\dot{\theta}^2-mgl(1-\cos{\theta})
+            \end{align*}
+
+            Thereby, we obtain the canonical momentum to be
+            \begin{align}
+                p_1&=\pdv{\lagrangian}{\dot{q}_1} \nonumber\\
+                \implies p_\theta&=\pdv{\lagrangian}{\dot{\theta}}=\pdv{\dot{\theta}}\qty[\dfrac{1}{2}ml^2\dot{\theta}^2-mgl(1-\cos{\theta})] \nonumber\\
+                \implies p_\theta&=ml^2\dot{\theta} \nonumber\\
+                \implies\dot{\theta}&=\dfrac{p_\theta}{ml^2} \label{eqn:hamiltonian:sim-pend-thetadot}
+            \end{align}
+
+            This gives us the Hamiltonian of the system to be
+            \begin{align}
+                \hamiltonian&=p_1\dot{q}_1-\lagrangian \nonumber\\
+                \implies\hamiltonian&=p_\theta\dot{\theta}-\dfrac{1}{2}ml^2\dot{\theta}^2+mgl(1-\cos{\theta}) \label{eqn:hamiltonian:sim-pend-H}
+            \end{align}
+
+            Inserting $\dot{\theta}$ from equation (\ref{eqn:hamiltonian:sim-pend-thetadot}) into equation (\ref{eqn:hamiltonian:sim-pend-H}) gives us
+            \begin{align}
+                \hamiltonian&=p_\theta\qty(\dfrac{p_\theta}{ml^2})-\dfrac{1}{2}ml^2\qty(\dfrac{p_\theta}{ml^2})^2+mgl(1-\cos{\theta}) \nonumber\\
+                    &=\dfrac{p_\theta^2}{ml^2}-\dfrac{p_\theta^2}{2ml^2}+mgl(1-\cos{\theta}) \nonumber\\
+                \implies\hamiltonian&=\dfrac{p_\theta^2}{2ml^2}+mgl(1-\cos{\theta}) \label{eqn:hamiltonian:sim-pend-H-qp}
+            \end{align}
+
+            Using equation (\ref{eqn:hamiltonian:sim-pend-H-qp}) we obtain the canonical equations of motion as follows:
+            \begin{align}
+                \dot{q}_1&=\pdv{\hamiltonian}{p_1} \nonumber\\
+                \implies\dot{\theta}&=\pdv{\hamiltonian}{p_\theta}=\pdv{p_\theta}\qty[\dfrac{p_\theta^2}{2ml^2}+mgl(1-\cos{\theta})] \nonumber\\
+                \implies\dot{\theta}&=\dfrac{p_\theta}{ml^2} \label{eqn:hamiltonian:sim-pend:cneq-01}
+            \end{align}
+            which is the same as equation (\ref{eqn:hamiltonian:sim-pend-thetadot}).
+
+            Next, we have
+            \begin{align}
+                \dot{p}_1&=-\pdv{\hamiltonian}{q_1} \nonumber\\
+                \implies\dot{p}_\theta&=-\pdv{\hamiltonian}{\theta}=-\pdv{\theta}\qty[\dfrac{p_\theta^2}{2ml^2}+mgl(1-\cos{\theta})] \nonumber\\
+                \implies\dot{p}_\theta&=-mgl\sin{\theta} \label{eqn:hamiltonian:sim-pend:cneq-02}
+            \end{align}
+
+            Differentiating equation (\ref{eqn:hamiltonian:sim-pend:cneq-01}) with respect to $t$, we get
+            \begin{align*}
+                \ddot{\theta}&=\dfrac{\dot{p}_\theta}{ml^2} \\
+                    &=\dfrac{\qty(-mgl\sin{\theta})}{ml^2}\qq{[using equation (\ref{eqn:hamiltonian:sim-pend:cneq-02})]} \\
+                \implies\ddot{\theta}&=-\qty(\dfrac{g}{l})\sin{\theta}
+            \end{align*}
+
+            For small oscillations, we have that $\theta$ is small and hence the small-angle approximation holds good, i.e. $\sin{\theta}\approx\theta$. Then the above equation becomes
+            \begin{align*}
+                \dv[2]{\theta}{t}&=-\qty(\dfrac{g}{l})\theta
+            \end{align*}
+
+            Comparing with the ODE for simple harmonic motion, which is
+            \begin{align*}
+                \dv[2]{y}{t}&=-\omega^2y
+            \end{align*}
+            we find that the angular frequency of the simple pendulum is
+            \begin{align*}
+                \omega&=\sqrt{\dfrac{g}{l}}
+            \end{align*}
+
+            Therefore, we obtain the time period of the simple pendulum to be
+            \begin{align*}
+                T&=\dfrac{2\pi}{\omega}=2\pi\sqrt{\dfrac{l}{g}}
+            \end{align*}
+
+            \item Obtain Hamilton's equations of motion for a particle of mass $m$ moving in a plane about a fixed point by a central force field that follows an inverse square law $-\dfrac{k}{r^2}$. Thereby
+            \begin{enumerate}
+                \item Obtain the radial equation of motion.
+                \item Show that the angular momentum is constant.
+            \end{enumerate}
+            \setcounter{equation}{0}
+            \textbf{Solution}: Consider a particle moving in a plane under the influence of a central force given as
+            \begin{align*}
+                F=-\dfrac{k}{r^2}
+            \end{align*}
+            The motion of the particle can be completely described using polar coordinates $(r,\theta)$. So we can choose the generalized coordinates to be
+            $$q_1=r\qq{and}q_2=\theta$$
+            with generalized velocities
+            $$\dot{q}_1=\dot{r}\qq{and}\dot{q}_2=\dot{\theta}$$
+            
+            \begin{figure}[h!]
+                \centering
+                \includegraphics[width=0.3\textwidth]{figures/fig_central-force_gen-q.png}
+            \end{figure}
+
+            Assuming that the potential energy due to the central force is zero at a far-off point, i.e. $F\to 0$ as $r\to\infty$, we have the potential energy of the particle to be
+            \begin{align*}
+                V&=-\int_{\infty}^{r}{F\dd{r}} \\
+                    &=\int_{\infty}^{r}{\dfrac{k}{r^2}\dd{r}} \\
+                    &=\left.-\dfrac{k}{r}\right|_{\infty}^{r}=k\qty(\dfrac{1}{\infty}-\dfrac{1}{r}) \\
+                \implies V&=-\dfrac{k}{r}
+            \end{align*}
+
+            In polar coordinates, the speed of the particle is
+            $$v^2=\dot{r}^2+r^2\dot{\theta}^2$$
+            Hence its kinetic energy is
+            \begin{align*}
+                T=\dfrac{1}{2}mv^2=\dfrac{1}{2}m\qty(\dot{r}^2+r^2\dot{\theta}^2)
+            \end{align*}
+
+            This gives us the Lagrangian of the system to be
+            \begin{align*}
+                \lagrangian&=T-V \\
+                \implies\lagrangian&=\dfrac{1}{2}m\qty(\dot{r}^2+r^2\dot{\theta}^2)+\dfrac{k}{r}
+            \end{align*}
+
+            The corresponding canonical momenta are as follows:\vspace{-5ex}
+            \begin{multicols}{2}
+
+                \begin{align*}
+                    p_1&=\pdv{\lagrangian}{\dot{q}_1} \\
+                    \implies p_r&=\pdv{\lagrangian}{\dot{r}} \\
+                        &=\pdv{\dot{r}}\qty[\dfrac{1}{2}m\qty(\dot{r}^2+r^2\dot{\theta}^2)+\dfrac{k}{r}] \\
+                    \implies p_r&=m\dot{r} \\
+                    \implies\dot{r}&=\dfrac{p_r}{m}
+                \end{align*}
+
+                \begin{align*}
+                    p_2&=\pdv{\lagrangian}{\dot{q}_2} \\
+                    \implies p_\theta&=\pdv{\lagrangian}{\dot{\theta}} \\
+                        &=\pdv{\dot{\theta}}\qty[\dfrac{1}{2}m\qty(\dot{r}^2+r^2\dot{\theta}^2)+\dfrac{k}{r}] \\
+                    \implies p_\theta&=mr^2\dot{\theta} \\
+                    \implies\dot{\theta}&=\dfrac{p_\theta}{mr^2}
+                \end{align*}                
+            \end{multicols}
+
+            Thereby, we obtain the Hamiltonian of the system to be
+            \begin{align*}
+                \hamiltonian&=\sum_{i=1}^{2}{p_i\dot{q}_i}-\lagrangian \\
+                    &=p_1\dot{q}_1+p_2\dot{q}_2-\lagrangian \\
+                    &=p_r\dot{r}+p_\theta\dot{\theta}-\qty[\dfrac{1}{2}m\qty(\dot{r}^2+r^2\dot{\theta}^2)+\dfrac{k}{r}] \\
+                    &=p_r\qty(\dfrac{p_r}{m})+p_\theta\qty(\dfrac{p_\theta}{mr^2})-\dfrac{1}{2}m\qty(\dfrac{p_r}{m})^2-\dfrac{1}{2}mr^2\qty(\dfrac{p_\theta}{mr^2})^2-\dfrac{k}{r} \\
+                    &=\dfrac{p_r^2}{m}+\dfrac{p_\theta^2}{mr^2}-\dfrac{p_r^2}{2m}-\dfrac{p_\theta^2}{2mr^2}-\dfrac{k}{r} \\
+                \implies\hamiltonian&=\dfrac{p_r^2}{2m}+\dfrac{p_\theta^2}{2mr^2}-\dfrac{k}{r}
+            \end{align*}
+
+            We obtain the radial equation of motion from Hamilton's canonical equation of motion for the radial coordinate $q_1=r$ as follows
+            \begin{align}
+                \dot{p}_r&=-\pdv{\hamiltonian}{r} \nonumber\\
+                    &=-\pdv{r}\qty(\dfrac{p_r^2}{2m}+\dfrac{p_\theta^2}{2mr^2}-\dfrac{k}{r}) \nonumber\\
+                    &=-\qty(-\dfrac{p_\theta^2}{mr^3}+\dfrac{k}{r^2}) \nonumber\\
+                \implies\dot{p}_r&=\dfrac{p_\theta^2}{mr^3}-\dfrac{k}{r^2} \label{eqn:cent-force:dot-pr}
+            \end{align}
+            Again we have
+            \begin{align*}
+                \dot{r}&=\pdv{\hamiltonian}{p_r} \nonumber\\
+                    &=\pdv{p_r}\qty(\dfrac{p_r^2}{2m}+\dfrac{p_\theta^2}{2mr^2}-\dfrac{k}{r}) \\
+                \implies\dot{r}&=\dfrac{p_r}{m} \\
+                \implies\dv{\dot{r}}{t}&=\dv{t}\qty(\dfrac{p_r}{m}) \\
+                \implies\ddot{r}&=\dfrac{\dot{p}_r}{m} \\
+                    &=\dfrac{1}{m}\qty(\dfrac{p_\theta^2}{mr^3}-\dfrac{k}{r^2})\qq{[using equation (\ref{eqn:cent-force:dot-pr})]} \\
+                \implies m\ddot{r}&=\dfrac{p_\theta^2}{mr^3}-\dfrac{k}{r^2} \\
+                    &=\dfrac{(mr^2\dot{\theta})^2}{mr^3}-\dfrac{k}{r^2} \\
+                \implies\Aboxed{m\ddot{r}&=mr\dot{\theta}^2-\dfrac{k}{r^2}}
+            \end{align*}
+            The above ODE is the \textit{radial equation of motion}.
+
+            From Hamilton's canonical equation of motion for the angular coordinate $q_2=\theta$, we have
+            \begin{align}
+                \dot{p}_\theta&=-\pdv{\hamiltonian}{\theta} \nonumber\\
+                    &=0\qq{[$\because$ $\hamiltonian$ is independent of $\theta$]} \nonumber\\
+                \implies\dv{p_\theta}{t}&=0 \nonumber\\
+                \implies p_\theta&=\text{constant} \nonumber\\
+                \implies mr^2\dot{\theta}&=\text{constant} \label{eqn:cent-force:L-const}
+            \end{align}
+            For the given particle, $I=mr^2$ is its moment of inertia and $\omega=\dot{\theta}$ is is angular velocity. Hence, its angular momentum $L$ is
+            \begin{align*}
+                L&=I\omega \\
+                \implies L&=mr^2\dot{\theta}
+            \end{align*}
+
+            Therefore, equation (\ref{eqn:cent-force:L-const}) gives us
+            \begin{align*}
+                L&=\text{constant}
+            \end{align*}
+            which implies that for a system under the influence of a central force, its \textit{angular momentum is always conserved}.
+
+            % Therefore, we can now obtain the canonical equations of motion as follows: \vspace{-1.5ex}
+            % \begin{multicols}{2}
+
+            %     For the $q_1=r$ coordinate --
+
+            %     For the $q_2=\theta$ coordinate --
+            % \end{multicols}
+        \end{enumerate}

@@ -1,0 +1,63 @@
+\section{Generalized momenta}
+
+    Consider a particle of mass $m$ which is moving along the $x$-axis. Then we would have
+    \begin{align*}
+        \text{Linear momentum: }&p_x=m\dot{x} \\
+        \text{Kinetic energy: }&T=\dfrac{1}{2}m\dot{x}^2
+    \end{align*}
+
+    Differentiating $T$ with respect to $\dot{x}$ gives us
+    \begin{align*}
+        \pdv{T}{\dot{x}}&=2\times\dfrac{1}{2}m\dot{x}=m\dot{x} \\
+        \implies\pdv{T}{\dot{x}}&=p_x
+    \end{align*}
+
+    Now if the potential energy $V$ is velocity-independent, then we have
+    \begin{align*}
+        \pdv{V}{\dot{x}}=0
+    \end{align*}
+
+    Hence, we have
+    \begin{align*}
+        \pdv{T}{\dot{x}}-\pdv{V}{\dot{x}}&=p_x-0 \\
+        \implies\pdv{\dot{x}}(T-V)&=p_x \\
+        \implies\pdv{\lagrangian}{\dot{x}}&=p_x
+    \end{align*}
+
+    Therefore, considering a generalized coordinate $q_j$, we may write
+    \begin{align*}
+        \Aboxed{\pdv{\lagrangian}{\dot{q}_j}&=p_j}\quad j=1,2,\dots,n
+    \end{align*}
+    where $p_j$ is known as the \textit{generalized momentum} (or \textit{conjugate momentum}) corresponding to the generalized coordinate $q_j$.
+
+    For a conservative system, we have the Lagrange's equations which now give us
+    \begin{align*}
+        \dv{t}\underbrace{\pdv{\lagrangian}{\dot{q}_j}}_{=p_j}-\pdv{\lagrangian}{q_j}&=0 \\
+        \implies\dv{p_j}{t}-\pdv{\lagrangian}{q_j}&=0 \\
+        \implies\dot{p}_j-\pdv{\lagrangian}{q_j}&=0 \\
+        \implies\Aboxed{\pdv{\lagrangian}{q_j}&=\dot{p}_j}\quad j=1,2,\dots,n
+    \end{align*}
+
+    \subsection{Cyclic coordinates}
+        Coordinates that do not appear explicitly in the Lagrangian of a system (although it may contain the corresponding generalized velocities) are said to be \textit{cyclic} or \textit{ignorable} coordinates.
+
+        Suppose $q_k$ is a cyclic coordinate. Then the Lagrangian would be independent of $q_k$ but may still depend on $\dot{q}_k$, i.e.
+        \begin{align*}
+            \lagrangian=\lagrangian(q_1,q_2,\dots,q_{k-1},q_{k+1},\dots,q_n,\dot{q}_1,\dot{q}_2,\dots,\dot{q}_{k-1},\dot{q}_k,\dot{q}_{k+1},\dots,\dot{q}_n,t)
+        \end{align*}
+
+        Then we would have
+        \begin{align*}
+            \pdv{\lagrangian}{q_k}=0\qq{and}\pdv{\lagrangian}{\dot{q}_k}=p_k\neq 0
+        \end{align*}
+
+        Hence, from the Lagrange's equation for the coordinate $q_k$, we have
+        \begin{align*}
+            \dv{t}\underbrace{\pdv{\lagrangian}{\dot{q}_k}}_{=p_k}-\underbrace{\pdv{\lagrangian}{q_k}}_{=0}&=0 \\
+            \implies\dv{p_k}{t}&=0 \\
+            \implies\pdv{\lagrangian}{\dot{q}_k}=p_k&=\text{constant}
+        \end{align*}
+
+        The above equation is a \textit{first integral} for the equations of motion. This may be stated as a \textit{general conservation theorem} as follows:
+
+        \fbox{\textit{The generalized momentum conjugate to a cyclic co-ordinate is conserved during the motion.}}

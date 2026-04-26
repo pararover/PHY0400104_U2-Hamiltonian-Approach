@@ -1,0 +1,91 @@
+\section{The Hamiltonian}
+
+    \setcounter{equation}{0}
+    \subsection{Legendre transformation}
+        Suppose we have function $f(x,y,z)$ such that
+        \begin{align}
+            \dd{f}&=\pdv{f}{x}\dd{x}+\pdv{f}{y}\dd{y}+\pdv{f}{z}\dd{z} \nonumber\\
+            \implies\dd{f}&=u\dd{x}+v\dd{y}+w\dd{z} \label{eqn:legn-transf-df}
+        \end{align}
+        where $u=\pdv{f}{x}$, $v=\pdv{f}{y}$ and $w=\pdv{f}{z}$.
+
+        Now, if we want to change $x\to u$ and transform the basis from $(x,y,z)$ to $(u,y,z)$, we obtain another function $g(u,y,z)$ which is related to $f$ via the Legendre transformation as follows:
+        \begin{align*}
+            \Aboxed{f(x,y,z)+g(u,y,z)&=ux}
+        \end{align*}
+
+        From the above, we obtain
+        \begin{align}
+            g&=ux-f \nonumber\\
+            \implies\dd{g}&=\dd{\qty(ux)}-\dd{f} \nonumber\\
+                &=u\dd{x}+x\dd{u}-\qty(u\dd{x}+v\dd{y}+w\dd{z}) \nonumber\\
+                    &\qquad\qquad\qquad\qquad\qq{[using eqn. (\ref{eqn:legn-transf-df})]} \nonumber\\
+                &=\cancel{u\dd{x}}+x\dd{u}-\cancel{u\dd{x}}-v\dd{y}-w\dd{z} \nonumber\\
+            \implies\dd{g}&=x\dd{u}-v\dd{y}-w\dd{z} \label{eqn:legn-transf-dg-01}
+        \end{align}
+        
+        Because we have that $g=g(u,y,z)$, hence we obtain
+        \begin{align}
+            \dd{g}&=\pdv{g}{u}\dd{u}+\pdv{g}{y}\dd{y}+\pdv{g}{z}\dd{z} \label{eqn:legn-transf-dg-02}
+        \end{align}
+
+        Comparing equations (\ref{eqn:legn-transf-dg-01}) and (\ref{eqn:legn-transf-dg-02}), we finally obtain
+        \begin{align*}
+            \Aboxed{x=\pdv{g}{u},\quad v=-\pdv{g}{y},\quad w=-\pdv{g}{z}}
+        \end{align*}
+        which are known as the \textit{canonical equations}.
+
+    \subsection{Hamiltonian from Lagrangian}
+        In the Lagrangian formalism, we have the Lagrangian function $\lagrangian(q_j,\dot{q}_j,t)$, for $j=1,2,\dots,n$. To obtain the Hamiltonian function $\hamiltonian$, we have to change the basis from $(q_j,\dot{q}_j,t)$ to $(q_j,p_j,t)$.
+
+        In the Legendre transformation, choosing the following:
+        \begin{align*}
+            f\to\lagrangian,\quad& g\to\hamiltonian \\
+            x\to\dot{q}_j,\quad& u\to p_j \\
+            y\to q_j,\quad& z\to t
+        \end{align*}
+        we obtain the Hamiltonian from the Lagrangian as follows:
+        \begin{align*}
+            f(x,y,z)+g(u,y,z)&=ux \\
+            \implies\lagrangian(\dot{q}_j,q_j,t)+\hamiltonian(p_j,q_j,t)&=\sum_{j=1}^{n}{p_j\dot{q}_j} \\
+            \implies\Aboxed{\hamiltonian(p_j,q_j,t)&=\sum_{j=1}^{n}{p_j\dot{q}_j}-\lagrangian(\dot{q}_j,q_j,t)}
+        \end{align*}
+
+    \subsection{Hamilton's canonical equations}
+        Continuing with the same substitutions as above in the Legendre transformation, we have
+        \begin{align*}
+            v=\pdv{f}{y}=\pdv{\lagrangian}{q_j}=\dot{p}_j\qq{and}w=\pdv{f}{z}=\pdv{\lagrangian}{t}
+        \end{align*}
+
+        Hence, from the canonical equations of the Legendre transformation, we obtain
+        \begin{align*}
+            {x=\pdv{g}{u}} \qquad {v=-\pdv{g}{y}} \qquad {w=-\pdv{g}{z}} \\
+            \implies\boxed{{\dot{q}_j=\pdv{\hamiltonian}{p_j}} \quad {\dot{p}_j=-\pdv{\hamiltonian}{q_j}} \quad {\pdv{\lagrangian}{t}=-\pdv{\hamiltonian}{t}}}
+        \end{align*}
+        which are \textit{Hamilton's canonical equations}.
+
+    \subsection{Hamiltonian as total energy}
+        Consider a system, described by generalized coordinates $q_i$ and corresponding canonical momenta $p_i$, under the influence of velocity independent potential $V=V(q_i,t)$, which implies that $\pdv{V}{\dot{q}_i}=0$.
+
+        If the transformation equations between the Cartesian coordinates and generalized coordinates are explicitly independent of time, then we can use Euler's theorem to show that
+        \begin{align*}
+            \sum_{i=1}^{n}{\pdv{T}{\dot{q}_i}}\dot{q}_i=2T
+        \end{align*}
+        where $T$ is the kinetic energy of the system.
+
+        Then we have
+        \begin{align*}
+            \sum_{i=1}^{n}{p_i\dot{q}_i}&=\sum_{i=1}^{n}{\pdv{\lagrangian}{\dot{q}_i}\dot{q}_i}\qq{[$\because$ $p_i=\partial\lagrangian/\partial\dot{q}_i$]} \\
+                &=\sum_{i=1}^{n}{\pdv{\dot{q}_i}(T-V)\dot{q}_i} \\
+                &=\underbrace{\sum_{i=1}^{n}{\pdv{T}{\dot{q}_i}\dot{q}_i}}_{=2T}-\sum_{i=1}^{n}{\underbrace{\pdv{V}{\dot{q}_i}}_{=0}\dot{q}_i} \\
+            \implies\sum_{i=1}^{n}{p_i\dot{q}_i}&=2T
+        \end{align*}
+
+        Now the Hamiltonian of the system is defined as
+        \begin{align*}
+            \hamiltonian&=\sum_{i=1}^{n}{p_i\dot{q}_i}-\lagrangian \\
+                &=2T-(T-V) \\
+                &=2T-T+V \\
+            \implies\hamiltonian&=T+V=E
+        \end{align*}
+        Therefore, the Hamiltonian of a system is a measure of the total energy (kinetic and potential) of the system.
